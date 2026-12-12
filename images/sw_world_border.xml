@@ -1,0 +1,9 @@
+<Atlas>
+    <Texture filename="sw_world_border.tex" />
+    <Elements>
+        <Element name="sw_border_solid.tex" u1="0.0000000000" u2="1.0000000000" v1="0.7832031250" v2="0.9667968750" />
+        <Element name="sw_border_dashed.tex" u1="0.0000000000" u2="1.0000000000" v1="0.5332031250" v2="0.7167968750" />
+        <Element name="sw_border_corner.tex" u1="0.0166015625" u2="0.2021484375" v1="0.0957031250" v2="0.4667968750" />
+        <Element name="sw_border_corner_dash.tex" u1="0.2353515625" u2="0.4208984375" v1="0.0957031250" v2="0.4667968750" />
+    </Elements>
+</Atlas>
