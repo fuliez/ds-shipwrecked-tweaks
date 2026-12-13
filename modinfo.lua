@@ -1,7 +1,7 @@
 name = "海难相关优化"
-description = "专为《饥荒：单机版》海难（及哈姆雷特兼容海难）打造的模块化航海体验优化包：\n\n• 船只装备栏拓展：将船只原有 2 个装备槽拓展为 4 个独立槽位（风帆 / 拖网 / 船灯 / 船炮含海妖撞角），支持扬帆+拖网+开灯+船炮/撞角同时生效，配备原版画风空槽底图与无拉伸驾驶栏/岸上 2×2 检视面板。\n• 世界边界地图绘制：以饥荒手绘炭笔白线在大地图标出海难世界失控/警告边界，支持无视迷雾直接显示或仅已探索区域显示。\n\n全 DLC 兼容（纯本体/巨人国自动零开销跳过），详尽说明见 README.md。"
+description = "专为《饥荒：单机版》海难（及哈姆雷特兼容海难）打造的模块化航海体验优化包：\n\n• 船只装备栏拓展：将船只原有 2 个装备槽拓展为 4 个独立槽位（风帆 / 拖网 / 船灯 / 船炮含海妖撞角），支持四槽同时生效，配备原版画风空槽底图与无拉伸双态 UI。\n• 世界边界地图绘制：以饥荒手绘炭笔白线在大地图标出海难世界失控/警告边界，支持无视迷雾直接显示或仅已探索区域显示。\n• 望远镜次数拓展：分别可调普通望远镜（默认 20 次）与超级望远镜（默认 30 次）的使用次数上限。\n\n全 DLC 兼容（纯本体/巨人国自动零开销跳过），详尽说明见 README.md。"
 author = "fuliez"
-version = "1.1.0"
+version = "1.2.0"
 forumthread = ""
 
 -- 饥荒单机版（含 WeGame / Steam 全 DLC）固定为 API Version 6
@@ -60,5 +60,33 @@ configuration_options =
             { description = "警告线(14格)", data = "warn" },
         },
         default = "losecontrol",
+    },
+    {
+        name = "telescope_uses",
+        label = "望远镜次数",
+        options =
+        {
+            { description = "原版(5次)", data = 5 },
+            { description = "10次", data = 10 },
+            { description = "15次", data = 15 },
+            { description = "20次(推荐)", data = 20 },
+            { description = "30次", data = 30 },
+            { description = "50次", data = 50 },
+        },
+        default = 20,
+    },
+    {
+        name = "supertelescope_uses",
+        label = "超级望远镜次数",
+        options =
+        {
+            { description = "原版(5次)", data = 5 },
+            { description = "15次", data = 15 },
+            { description = "20次", data = 20 },
+            { description = "30次(推荐)", data = 30 },
+            { description = "40次", data = 40 },
+            { description = "50次", data = 50 },
+        },
+        default = 30,
     },
 }

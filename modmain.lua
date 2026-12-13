@@ -23,6 +23,16 @@ if WORLD_BORDER_STYLE ~= "losecontrol" and WORLD_BORDER_STYLE ~= "both" and WORL
     WORLD_BORDER_STYLE = "losecontrol"
 end
 
+local TELESCOPE_USES = GetModConfigData("telescope_uses")
+if type(TELESCOPE_USES) ~= "number" or TELESCOPE_USES < 1 then
+    TELESCOPE_USES = 20
+end
+
+local SUPERTELESCOPE_USES = GetModConfigData("supertelescope_uses")
+if type(SUPERTELESCOPE_USES) ~= "number" or SUPERTELESCOPE_USES < 1 then
+    SUPERTELESCOPE_USES = 30
+end
+
 -- 仅在启用海难/哈姆雷特（存在 BOATEQUIPSLOTS）且功能开启时按需声明资产，避免纯本体/巨人国无谓预载
 local HAS_BOAT_SLOTS_API = type(GLOBAL.rawget(GLOBAL, "BOATEQUIPSLOTS")) == "table"
 
@@ -78,5 +88,14 @@ if (WORLD_BORDER_MODE == "always" or WORLD_BORDER_MODE == "explored") and HAS_BO
     WorldBorderMap.Init(ENV, {
         mode = WORLD_BORDER_MODE,
         style = WORLD_BORDER_STYLE,
+    })
+end
+
+-- 模块 3：望远镜与超级望远镜使用次数拓展（普通默认 20 次 / 超级默认 30 次）
+if (TELESCOPE_USES ~= 5 or SUPERTELESCOPE_USES ~= 5) and HAS_BOAT_SLOTS_API then
+    local TelescopeUses = GLOBAL.require("telescope_uses")
+    TelescopeUses.Init(ENV, {
+        normal_uses = TELESCOPE_USES,
+        super_uses = SUPERTELESCOPE_USES,
     })
 end
