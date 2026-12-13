@@ -33,6 +33,11 @@ if type(SUPERTELESCOPE_USES) ~= "number" or SUPERTELESCOPE_USES < 1 then
     SUPERTELESCOPE_USES = 30
 end
 
+local PALMLEAF_HUT_SPACING = GetModConfigData("palmleaf_hut_spacing")
+if PALMLEAF_HUT_SPACING ~= "chest" and PALMLEAF_HUT_SPACING ~= "vanilla" then
+    PALMLEAF_HUT_SPACING = "chest"
+end
+
 -- 仅在启用海难/哈姆雷特（存在 BOATEQUIPSLOTS）且功能开启时按需声明资产，避免纯本体/巨人国无谓预载
 local HAS_BOAT_SLOTS_API = type(GLOBAL.rawget(GLOBAL, "BOATEQUIPSLOTS")) == "table"
 
@@ -97,5 +102,13 @@ if (TELESCOPE_USES ~= 5 or SUPERTELESCOPE_USES ~= 5) and HAS_BOAT_SLOTS_API then
     TelescopeUses.Init(ENV, {
         normal_uses = TELESCOPE_USES,
         super_uses = SUPERTELESCOPE_USES,
+    })
+end
+
+-- 模块 4：椰树叶棚箱子级双向紧凑摆放（对齐木箱间距，原生兼容几何布局网格）
+if PALMLEAF_HUT_SPACING == "chest" and HAS_BOAT_SLOTS_API then
+    local PalmleafHutSpacing = GLOBAL.require("palmleaf_hut_spacing")
+    PalmleafHutSpacing.Init(ENV, {
+        mode = PALMLEAF_HUT_SPACING,
     })
 end
